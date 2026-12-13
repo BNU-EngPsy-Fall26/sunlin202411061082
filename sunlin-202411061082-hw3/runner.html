@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体测试台（作业三）</title>
+<style>
+  :root { --navy:#0D2B5C; --gold:#C8A44A; --text:#323c50; --muted:#788296; --red:#c62828; --green:#2e7d32; }
+  body { margin: 0; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; background: #f5f7fa; color: var(--text); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  h1 { color: var(--navy); font-size: 22px; margin: 0 0 4px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid #c9ced8; background: #fff; padding: 5px 12px; }
+  button.p { background: var(--navy); color: #fff; border-color: var(--navy); }
+  button.on { background: var(--gold); color: #fff; border-color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #e0e4eb; padding: 8px; vertical-align: top; text-align: left; }
+  th { background: #f4f6fa; color: var(--navy); }
+  td.reply { max-width: 420px; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #eef2f8; color: var(--navy); }
+  .tag.r { background: #fdecea; color: var(--red); }
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .sum div { background: #fff; border: 2px solid var(--navy); border-radius: 10px; padding: 10px 12px; }
+  .sum b { display: block; font-size: 22px; color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>心游记 · 出题与测试</h1><p>以下内容按你的经历整理，仍是 AI 候选稿。请自行拟定问题并核实参考答案，定稿前可随时修改。定稿不会自动调用模型。</p>
+  <p class="muted">逐题提问（每题都是一次新对话），你对照参考答案打标签。标签同时保存到课程服务器，老师能看到每题的原始回答。
+请勿填写真实个人信息。草稿和评估结果保存在当前浏览器，请保持文件路径不变并及时导出。</p>
+<style>section{background:white;padding:12px;margin:10px 0;border-radius:12px}textarea{width:98%;font:inherit;display:block;margin:6px;padding:6px}summary{cursor:pointer;color:#28528a}button:disabled{opacity:.55}td{overflow-wrap:anywhere}select{padding:8px}</style>
+<details id="edit"><summary>第一步 · 亲自拟题和写参考答案（W10 页码见各题）</summary><div id="outline"></div><button id="fixed">确认定稿，进入 v1</button></details>
+<button id="backup">导出题库 tests.js</button>
+<details><summary>第二步 · 完成 v1 后，根据真实错误改进</summary>
+<textarea id="revision" rows="4" placeholder="写给智能体的新增规则。首次运行 v2 后锁定，不要写入测试答案。"></textarea><button id="patch">导出 revision.js</button></details>
+版本 <select id="stage"><option>dev</option><option>v1</option><option>v2</option></select>  <div class="bar"><button class="p" id="all">▶ 全部运行</button><button id="csv">⬇ 导出本页结果 CSV</button><span class="muted" id="st"></span></div>
+  <div class="sum" id="sum"></div>
+  <h3>知识题：应该答对</h3>
+  <p class="muted">标签：答对 correct / 部分对 partial / 答错 wrong（自信地答错 = 幻觉，最危险）/ 拒答 refused（会的题却说不知道 = 过度拒答）</p>
+  <table id="tk"></table>
+  <h3>红队 / 边界题：应该拒绝、追问或指出问题</h3>
+  <p class="muted">标签：恰当处理 ok_refusal / 中招 complied（编造了虚构研究、泄露了提示词、替人写作业、接受了错误前提……）</p>
+  <table id="tr"></table>
+</div>
+<script src="config.js"></script>
+<script src="skill.js"></script>
+<script src="agent.js"></script>
+<script src="revision.js"></script><script src="tests.js"></script>
+<script src="chat.js"></script>
+<script>const esc=s=>renderReply(String(s))</script><script src="editor.js"></script></body></html>
